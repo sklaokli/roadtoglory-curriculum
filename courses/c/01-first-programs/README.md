@@ -42,8 +42,9 @@ line before running the checks.
 
 ## Room Sign
 
-In [02-room-sign.c](src/02-room-sign.c), use `%c` for the single character
-`'A'` and `%s` for the text `"10:00"`. Use `\n` to end each line.
+In [02-room-sign.c](src/02-room-sign.c), the first line already uses `%c`
+to print the single character `'A'`. Replace the `TODO` with a second
+`printf()` that uses `%s` for `"10:00"` and `\n` to end the line.
 
 ```text
 Room A
@@ -58,8 +59,8 @@ make
 ## Seat Count
 
 Open [03-seat-count.c](src/03-seat-count.c). Use `%d` to print the seat
-count and `%%` to print one percent sign. Change `24` to another number
-and run it again.
+count and `%%` to print one percent sign. After the check passes, change
+`24` to another number and run it again. Restore `24` for the checks.
 
 ```text
 Seats: 24
@@ -99,8 +100,8 @@ before running the checks.
 
 ## 05 · Bonus 1: Game Result Card
 
-Create an empty `src/05-game-result.c` and write a new program from
-scratch. Use the same ideas from the first four exercises to make a game
+Open [05-game-result.c](src/05-game-result.c) and write the code in
+`main()`. Use the same ideas from the first four exercises to make a game
 result card. Print the title as plain text, then use `%s` for the player
 name, `%c` for the grade, `%d` for the score, `%%` for the percent sign, and
 `%x` to print the match number `42u` as `2a`. Use the values in the example.
@@ -120,14 +121,12 @@ make
 
 The [normal-output check](tests/tests-bonus.c) awards 25 points for the complete
 card. Start with a title that compiles and runs, then add one line at a time.
-Use the [completed example](src/05-game-result.c) to compare your work
-after trying it from scratch.
 
 ## Bonus 2 · Protect the Game Result Card
 
 Once Bonus 1 passes, handle a write failure in the card program. Keep the
 same output and exit status `0` when printing works. If writing stdout
-fails, report an error and exit with status `1`.
+fails, print an error message to stderr and exit with status `1`.
 
 After the last `printf()`, use `fflush(stdout)` to send buffered text.
 `EOF` from `fflush()` or a set error indicator from `ferror(stdout)` means

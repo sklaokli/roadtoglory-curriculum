@@ -2,6 +2,13 @@
 
 int main(void)
 {
+    /* TODO: Print the game result card, then handle write failure for Bonus 2. */
+    return 0;
+}
+
+/*
+Instructor solution: replace the TODO with this code.
+
     printf("Game Result\n");
     printf("Player: %s\n", "Ada");
     printf("Grade: %c\n", 'B');
@@ -12,5 +19,4 @@ int main(void)
         fputs("Could not write the game result card.\n", stderr);
         return 1;
     }
-    return 0;
-}
+*/

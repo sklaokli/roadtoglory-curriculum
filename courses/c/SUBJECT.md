@@ -38,8 +38,8 @@ Each workbook names the skills you'll reuse from earlier arcs and the new
 skill you'll practice in this one.
 
 The four required exercises are worth 15, 15, 20, and 50 points in order.
-Each arc has two optional bonuses: 25 points for a new program built from
-scratch, then 25 points for making that same program handle a failure.
+Each arc has two optional bonuses: 25 points for building a new program
+from a minimal starter, then 25 points for making it handle a failure.
 Bonus checks run only after all required checks pass. The maximum is 150.
 
 | Arc | Focus | Micro-Projects | Deep Boss |
@@ -65,6 +65,11 @@ Follow the [C standard](STANDARD.md). Read each project’s input and output
 requirements before coding. Use the examples to check spaces and line
 breaks as well as values. Input values stay within the stated ranges.
 
+Edit the active code around the `TODO` comments. A line like
+`(void)count;` lets a starter compile while its parameter is unused.
+Remove that line when your code starts using the parameter. Some starters
+also have a temporary return value to replace.
+
 Each runnable arc keeps project sources under `src/`, headers under
 `include/`, and C cases under `tests/`. First Programs has one `main()` per
 exercise. Numbers and Input provides the function signatures and input
@@ -85,6 +90,13 @@ tests award up to 100 required points and 50 bonus points.
 
 When submitting, include your source and the build and check commands
 you used. Keep generated files out of Git.
+
+### Instructor copies
+
+The private source files keep the missing implementation in an
+`Instructor solution` comment at the end of each exercise. The active
+starter compiles and is what `make` checks. When preparing learner copies,
+omit the instructor comments and use a fresh Git history.
 
 ## Pilot rollout
 

@@ -1,5 +1,18 @@
 #include <stdio.h>
 
+/* TODO: Add helpers for pack labels and the report. */
+
+int main(void)
+{
+    /* TODO: Read inputs and print the report. Check the values for Bonus 2. */
+    return 0;
+}
+
+/*
+Instructor solution: replace each TODO and any placeholder code below it.
+
+Helpers
+
 static void print_pack_labels(int packs)
 {
     for (int number = 1; number <= packs; number++) {
@@ -16,8 +29,8 @@ static void print_report(int attendees, int pack_size)
     printf("LEFT %d\n", remaining);
 }
 
-int main(void)
-{
+Input and validation
+
     int attendees;
     int pack_size;
 
@@ -31,5 +44,4 @@ int main(void)
     }
 
     print_report(attendees, pack_size);
-    return 0;
-}
+*/

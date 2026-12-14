@@ -10,6 +10,10 @@ and start with **Club Title**. You can begin without knowing C. You'll need
 a text editor, a terminal, `cc`, and Make. Debian on WSL or in a virtual
 machine works.
 
+Club Title is ready to run. In the exercises that follow, edit the starter
+code at the `TODO` comments. Expect some checks to fail until you fill in
+the missing behavior.
+
 After an edit, run `make` from the repository root or inside the current arc.
 It rebuilds changed files, runs the tests, and shows the required and bonus
 scores. Use `NO_COLOR=1 make` for plain text or `CLICOLOR_FORCE=1 make`

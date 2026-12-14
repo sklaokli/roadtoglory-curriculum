@@ -123,10 +123,10 @@ the two inputs. Check that it returns `2` before using those values.
 
 ## Bonus 1 · Study Clock
 
-Write a fresh program that reads two study times on one line. Each is a
-whole number from `0` to `120` minutes. Print their total, the number of
-full hours, and the leftover minutes. Try it yourself before opening the
-[completed example](src/05-study-clock.c).
+In [05-study-clock.c](src/05-study-clock.c), write a program that reads
+two study times on one line. Each is a whole number from `0` to `120`
+minutes. Print their total, the number of full hours, and the leftover
+minutes.
 
 For input `45 50`, print:
 

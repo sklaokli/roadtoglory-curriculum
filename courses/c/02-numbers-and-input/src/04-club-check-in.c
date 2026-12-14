@@ -11,9 +11,15 @@ int main(void)
         return 1;
     }
 
+    /* TODO: Calculate the total and pass it to both printing functions. */
+    return 0;
+}
+
+/*
+Instructor solution: replace the TODO with this code.
+
     int students = activity_total(morning, afternoon);
 
     print_head_count(students);
     print_team_size(students);
-    return 0;
-}
+*/

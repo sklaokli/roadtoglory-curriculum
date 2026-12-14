@@ -26,6 +26,9 @@ Given a count from `0` to `20`, print one `TICKET <number>` line per ticket,
 starting at `1`. A count of zero prints nothing. The main job here is
 choosing the start, end, and update for the loop counter.
 
+The starter prints three tickets. Change its loop limit to use the
+supplied count, then run the checks for zero, one, and three tickets.
+
 ## Add Sales
 
 Given a count from `0` to `10`, read that many advance ticket prices

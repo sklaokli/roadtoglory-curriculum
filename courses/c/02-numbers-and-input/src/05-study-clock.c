@@ -2,6 +2,13 @@
 
 int main(void)
 {
+    /* TODO: Read two times and print the report. Handle missing input for Bonus 2. */
+    return 0;
+}
+
+/*
+Instructor solution: replace the TODO with this code.
+
     int first;
     int second;
     int numbers_read = scanf("%d %d", &first, &second);
@@ -14,5 +21,4 @@ int main(void)
     printf("TOTAL %d\n", total);
     printf("HOURS %d\n", total / 60);
     printf("MINUTES %d\n", total % 60);
-    return 0;
-}
+*/

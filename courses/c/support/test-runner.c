@@ -110,38 +110,41 @@ static void print_escaped_byte(int byte)
     }
 }
 
-static void print_capture(const char *label, FILE *stream)
+static void print_text(const char *value)
+{
+    putchar('"');
+    for (const unsigned char *byte = (const unsigned char *)value; *byte != '\0'; byte++) {
+        print_escaped_byte(*byte);
+    }
+    printf("\"\n");
+}
+
+static void print_actual_output(const char *label, FILE *stream)
 {
     rewind(stream);
-    printf("         %-16s \"", label);
-    int byte;
+    printf("    %-16s ", label);
+    int byte = fgetc(stream);
+    if (byte == EOF) {
+        puts("none");
+        return;
+    }
+
+    putchar('"');
     size_t count = 0;
-    while ((byte = fgetc(stream)) != EOF && count < 200) {
+    while (byte != EOF && count < 200) {
         print_escaped_byte(byte);
         count++;
+        byte = fgetc(stream);
     }
     printf("\"%s\n", byte == EOF ? "" : " ...");
 }
 
-static void print_failure(int status, int expected_status, const char *expected,
-                          FILE *output, FILE *diagnostics)
+static void print_exit_status(int status, int expected_status)
 {
     if (status != -1 && WIFSIGNALED(status)) {
-        printf("         Program stopped with signal %d.\n", WTERMSIG(status));
+        printf("    Program stopped with signal %d.\n", WTERMSIG(status));
     } else if (status != -1 && WIFEXITED(status) && WEXITSTATUS(status) != expected_status) {
-        printf("         Expected exit status %d; got %d.\n", expected_status, WEXITSTATUS(status));
-    }
-    if (expected != NULL) {
-        printf("         Expected stdout: \"");
-        for (const unsigned char *byte = (const unsigned char *)expected; *byte != '\0'; byte++) {
-            print_escaped_byte(*byte);
-        }
-        printf("\"\n");
-        print_capture("Actual stdout:", output);
-    }
-    rewind(diagnostics);
-    if (fgetc(diagnostics) != EOF) {
-        print_capture("Program stderr:", diagnostics);
+        printf("    Exit status:     expected %d, got %d\n", expected_status, WEXITSTATUS(status));
     }
 }
 
@@ -160,13 +163,31 @@ static bool check_case(const struct test_suite *suite, const struct test_case *t
         if (!suite->output_failure && fseek(output, 0, SEEK_SET) != 0) {
             perror("Read captured output");
         } else {
-            int expected_status = suite->expected_status;
-            passed = status != -1 && WIFEXITED(status) && WEXITSTATUS(status) == expected_status;
-            passed = passed && (suite->output_failure || matches_output(output, test->expected));
+            bool stdout_ok = suite->output_failure || matches_output(output, test->expected);
+            bool has_stderr = fseek(diagnostics, 0, SEEK_SET) == 0 && fgetc(diagnostics) != EOF;
+            bool stderr_ok = !suite->require_stderr || has_stderr;
+            bool status_ok = status != -1 && WIFEXITED(status) && WEXITSTATUS(status) == suite->expected_status;
+            passed = stdout_ok && stderr_ok && status_ok;
             printf("  %s[%s]%s %s / %s\n", style(passed ? "\033[32m" : "\033[31m"),
                    passed ? "PASS" : "FAIL", style("\033[0m"), test->project, test->name);
             if (!passed) {
-                print_failure(status, expected_status, test->expected, output, diagnostics);
+                printf("    Input:           ");
+                print_text(test->input);
+                if (!stdout_ok) {
+                    printf("    Expected stdout: ");
+                    if (*test->expected == '\0') {
+                        puts("none");
+                    } else {
+                        print_text(test->expected);
+                    }
+                    print_actual_output("Actual stdout:", output);
+                }
+                if (!stderr_ok || (!suite->require_stderr && has_stderr)) {
+                    printf("    Expected stderr: %s\n",
+                           suite->require_stderr ? "an error message" : "any");
+                    print_actual_output("Actual stderr:", diagnostics);
+                }
+                print_exit_status(status, suite->expected_status);
             }
         }
     }

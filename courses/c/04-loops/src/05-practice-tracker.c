@@ -2,6 +2,13 @@
 
 int main(void)
 {
+    /* TODO: Read times up to 0 and print the summary. Validate the log for Bonus 2. */
+    return 0;
+}
+
+/*
+Instructor solution: replace the TODO and its placeholder code.
+
     int sessions = 0;
     int total = 0;
     int minutes;
@@ -22,4 +29,4 @@ int main(void)
 
     fputs("Expected practice times followed by 0.\n", stderr);
     return 1;
-}
+*/

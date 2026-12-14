@@ -34,4 +34,5 @@ const struct test_suite bonus_protection = {
     .score_count = sizeof protection_scores / sizeof protection_scores[0],
     .expected_status = 1,
     .output_failure = true,
+    .require_stderr = true,
 };

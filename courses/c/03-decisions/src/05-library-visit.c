@@ -2,6 +2,13 @@
 
 int main(void)
 {
+    /* TODO: Read the visit details and print the result. Add input checks for Bonus 2. */
+    return 0;
+}
+
+/*
+Instructor solution: replace the TODO with this code.
+
     int age;
     int hour;
     int seats;
@@ -24,5 +31,4 @@ int main(void)
     } else {
         printf("ADULT PASS\n");
     }
-    return 0;
-}
+*/

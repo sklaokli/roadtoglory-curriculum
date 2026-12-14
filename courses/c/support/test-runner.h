@@ -28,6 +28,7 @@ struct test_suite {
     size_t score_count;
     int expected_status;
     bool output_failure;
+    bool require_stderr;
 };
 
 int run_arc_tests(const char *arc, const char *stage, const struct test_suite *mandatory,

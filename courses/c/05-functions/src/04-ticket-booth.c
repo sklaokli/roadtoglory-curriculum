@@ -11,10 +11,16 @@ int main(void)
         return 1;
     }
 
+    /* TODO: Look up the fare, print each ticket, and print the receipt. */
+    return 0;
+}
+
+/*
+Instructor solution: replace the TODO with this code.
+
     int unit_price = fare_for_type(type);
     for (int number = 1; number <= quantity; number++) {
         print_ticket(number, unit_price);
     }
     print_receipt(quantity, unit_price);
-    return 0;
-}
+*/

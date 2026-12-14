@@ -10,6 +10,13 @@ int main(void)
         return 1;
     }
 
+    /* TODO: Read the sales and walk-ups using the exercise functions, then print the session. */
+    return 0;
+}
+
+/*
+Instructor solution: replace the TODO with this code.
+
     int advance_sales = add_sales(advance_count);
     if (advance_sales == -1) {
         fputs("Expected the advance ticket prices.\n", stderr);
@@ -25,5 +32,4 @@ int main(void)
     print_ticket_numbers(advance_count + walkups);
     printf("ADVANCE SALES %d\n", advance_sales);
     printf("WALK-UPS %d\n", walkups);
-    return 0;
-}
+*/

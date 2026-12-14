@@ -4,6 +4,13 @@
 
 int count_walkups(void)
 {
+    /* TODO: Count codes before 0. Return -1 if the closing code is missing. */
+    return -1;
+}
+
+/*
+Instructor solution: replace the TODO and its placeholder code.
+
     int count = 0;
     int code;
 
@@ -14,4 +21,4 @@ int count_walkups(void)
         count++;
     }
     return -1;
-}
+*/

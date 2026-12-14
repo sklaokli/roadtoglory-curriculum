@@ -20,7 +20,7 @@ checks. You choose any helpers you need inside the exercise.
 | 05 · [Bonus 1: Workshop Packs](#bonus-1--workshop-packs) | [05-workshop-packs.c](src/05-workshop-packs.c) | +25 |
 | [Bonus 2 · Protect the pack calculation](#bonus-2--protect-the-pack-calculation) | Same program | +25 |
 
-Run `make` after each edit. Before opening each example, identify what
+Run `make` after each edit. Before filling in a `TODO`, identify what
 the caller already knows and what it needs back.
 
 ## Fare Function

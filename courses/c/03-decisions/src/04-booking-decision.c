@@ -14,6 +14,13 @@ int main(void)
         return 1;
     }
 
+    /* TODO: Call the three exercise functions and print the first applicable result. */
+    return 0;
+}
+
+/*
+Instructor solution: replace the TODO with this code.
+
     if (!is_open(hour)) {
         printf("CLOSED\n");
     } else if (!seats_available(requested, available)) {
@@ -21,5 +28,4 @@ int main(void)
     } else {
         printf("FARE %d\n", fare_for_age(age));
     }
-    return 0;
-}
+*/
