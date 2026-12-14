@@ -7,15 +7,15 @@
 | Term | Meaning |
 | --- | --- |
 | **Track** | A learning path in a subject area, such as Foundational C, Linux, or POSN / Competitive Programming. A track can start with one course and grow over time. |
-| **Course** | A complete sequence of arcs with a defined starting point and finish. The [Foundational C course](courses/c/SUBJECT.md) has three arcs and 12 projects. |
+| **Course** | A complete sequence of arcs with a defined starting point and finish. The [Foundational C course](courses/c/SUBJECT.md) has five arcs and 20 projects. |
 | **Arc** | A group of three Micro-Projects followed by one Deep Boss. The first three give you skills to use in the fourth. |
 | **Project** | One assignment where you build a program, check its behavior, and explain your code. |
 | **Micro-Project** | A short project focused on one main skill. Number the Tickets, for example, practices running a loop once per ticket. |
 | **Deep Boss** | The final project in an arc. It combines work from the three Micro-Projects in a larger program. Group Booking calls the functions that price, number, and total the tickets. |
-| **Module** | A project's materials in the repository. In Foundational C, a module shares its arc's folder. Ticket Fare has a [section in the arc workbook](courses/c/01-control-flow/README.md#ticket-fare) and a source file under `src/`. |
+| **Module** | A project's materials in the repository. In Foundational C, a module shares its arc's folder. Club Title has a [section in the arc workbook](courses/c/01-first-programs/README.md#club-title) and a source file under `src/`. |
 
-In the **Ticket Booth** arc, you build **Ticket Fare**, **Number the Tickets**,
-and **Receipt**, then put the three functions together in **Group Booking**.
+In the **First Programs** arc, you build **Club Title**, **Room Sign**, and
+**Seat Count**, then put those ideas together in **Club Poster**.
 
 ## Inside a project
 
@@ -32,5 +32,5 @@ and **Receipt**, then put the three functions together in **Group Booking**.
 | **Submission** | The files you hand in, such as your source code, README, and any required build or test files. |
 | **Self-defense** | A short walkthrough of your own code. Predict the result, run the program, and point to the code that explains what happened. Introduce it to beginners as **Explain Your Code (Self-defense)**. |
 
-For **Ticket Fare**, a milestone is returning `20` for age `12`. A boundary
-check uses ages `12` and `13` to verify the switch from `20` to `40`.
+For **Club Title**, a milestone is getting `Code Club` to print without a
+trailing newline. The check verifies the exact output.

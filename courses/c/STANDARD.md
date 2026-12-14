@@ -18,10 +18,11 @@ source file, executable, and check target.
 
 | What | Convention | Example |
 | --- | --- | --- |
-| Arc folder | Two-digit arc number and a lowercase, hyphenated name | `01-control-flow/` |
-| Project source | Two-digit project number from the course roadmap, followed by the project name | `src/01-ticket-fare.c` |
-| Shared header or support file | Lowercase words separated by hyphens | `includes/ticket-booth.h`, `tests/run-ticket-fare.c` |
-| Executable and check target | Use the project name without its number | `bin/ticket-fare`, `make check-ticket-fare` |
+| Arc folder | Two-digit arc number and a lowercase, hyphenated name | `03-control-flow/` |
+| Project source | Two-digit project number from the course roadmap, followed by the project name | `src/09-ticket-fare.c` |
+| Exercise header | Use the Deep Boss name in lowercase with hyphens | `include/group-booking.h` |
+| Test files | Use `tests.h` for declarations and group cases by whether they are required | `include/tests.h`, `tests/tests-mandatory.c`, `tests/tests-bonus.c` |
+| Executable | Use the project name without its number | `bin/group-booking` |
 | C functions, variables, and struct tags | Use `snake_case`. Name functions for what they do and variables for what they hold. | `fare_for_age`, `unit_price`, `struct test_case` |
 | Macros and header guards | Use `UPPER_SNAKE_CASE`. | `TICKET_BOOTH_H` |
 
@@ -29,6 +30,6 @@ source file, executable, and check target.
 
 - State the goal, input, output, and bounds. Show one example learners can run.
 - Keep input ranges small enough to teach the intended skill. Introduce wider types when numeric range is part of the lesson.
-- Write C checks for a normal case and the boundaries that change the result. Compare the full output, including its final newline.
+- Write C checks for a normal case and the boundaries that change the result. Compare the full output, including spaces and any required line breaks.
 
 During Self-defense, point to the code that handles one boundary and explain why your chosen type can hold the result.
