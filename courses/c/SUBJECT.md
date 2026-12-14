@@ -39,7 +39,8 @@ the pieces practiced in the three exercises.
 The four required exercises are worth 15, 15, 20, and 50 points in order.
 [First Programs](01-first-programs/README.md#scoring) pilots two bonuses:
 25 points for a new program built from scratch, then 25 points for making
-that same program handle a failure. The maximum is 150.
+that same program handle a failure. Bonus checks run only after all
+required checks pass. The maximum is 150.
 
 | Arc | Focus | Micro-Projects | Deep Boss |
 | --- | --- | --- | --- |
@@ -49,8 +50,8 @@ that same program handle a failure. The maximum is 150.
 | [4 · Arrays, Strings, and Structs](04-arrays-strings-structs/) | Store and search related values | 13 Score Table, 14 Normalize Label, 15 Find Label | 16 Roster Report |
 | [5 · Pointers and Dynamic Memory](05-pointers-and-memory/) | Pass addresses and manage heap storage | 17 Min Max, 18 Heap Scores, 19 Grow List | 20 Inventory |
 
-First Programs is the active pilot and has a workbook, completed programs,
-and C checks. The other four arc folders are placeholders.
+The first two arcs have workbooks, completed programs, and C checks.
+Arcs 3–5 are placeholders.
 
 ## Build, check, and submit
 
@@ -58,20 +59,22 @@ Follow the [C standard](STANDARD.md). Read each project’s input and output
 requirements before coding. Use the examples to check spaces and line
 breaks as well as values. Input values stay within the stated ranges.
 
-First Programs keeps project sources under `src/`, headers under
-`include/`, and C cases under `tests/`. Each exercise has its own `main()`
-so you can compile a single file as you learn. The test declarations live
-in `include/tests.h`.
+Each runnable arc keeps project sources under `src/`, headers under
+`include/`, and C cases under `tests/`. First Programs has one `main()` per
+exercise. In Numbers and Input, the first three exercises define reusable
+functions. The Deep Boss reads input in its own `main()` and calls them.
+The bonus has its own `main()` too.
 
 | Command | What it does |
 | --- | --- |
 | `make` | Rebuilds changed files, runs the required and bonus checks, and prints the scores. |
-| `make test` | Runs the same build and checks as `make`. |
 | `make clean` | Removes intermediate build files and test executables. |
 | `make fclean` | Also removes the exercise executables. |
 
-Run these commands from the repository root or the First Programs folder.
-The tests award up to 100 required points and 50 bonus points.
+Run these commands from the repository root or from either runnable arc folder.
+Use the printed result to tell whether the build and checks passed. The
+practice command returns to the prompt after reporting a failure. The
+tests award up to 100 required points and 50 bonus points.
 
 When submitting, include your source and the build and check commands
 you used. Keep generated files out of Git.

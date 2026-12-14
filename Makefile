@@ -1,6 +1,9 @@
 .DEFAULT_GOAL := all
+RUNNABLE_ARCS := 01-first-programs 02-numbers-and-input
 
-.PHONY: all test clean fclean
+.PHONY: all clean fclean
 
-all test clean fclean:
-	@$(MAKE) --no-print-directory -C courses/c/01-first-programs $@
+all clean fclean:
+	@status=0; for arc in $(RUNNABLE_ARCS); do \
+		$(MAKE) --no-print-directory -C courses/c/$$arc $@ || status=1; \
+	done; exit $$status

@@ -20,17 +20,17 @@ struct project_score {
 
 struct test_suite {
     const char *label;
-    const char *program;
+    const char *standalone_project;
+    int (*run_exercise)(const struct test_case *test);
     const struct test_case *cases;
     size_t case_count;
     struct project_score *scores;
     size_t score_count;
+    int expected_status;
     bool output_failure;
 };
 
-void print_test_header(const char *arc);
-void print_test_skip(const char *stage, const char *reason);
-void print_test_total(int points, int available);
-int run_tests(const struct test_suite *suite);
+int run_arc_tests(const char *arc, const char *stage, const struct test_suite *mandatory,
+                  const struct test_suite *bonus_output, const struct test_suite *bonus_protection);
 
 #endif

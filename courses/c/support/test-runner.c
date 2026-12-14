@@ -17,30 +17,37 @@ static const char *style(const char *sequence)
     return color_enabled ? sequence : "";
 }
 
-void print_test_header(const char *arc)
+static void configure_color(void)
 {
     const char *force = getenv("CLICOLOR_FORCE");
     const char *term = getenv("TERM");
     bool force_color = force != NULL && *force != '\0' && strcmp(force, "0") != 0;
     bool terminal_color = isatty(STDOUT_FILENO) && term != NULL && strcmp(term, "dumb") != 0;
     color_enabled = getenv("NO_COLOR") == NULL && (force_color || terminal_color);
-    printf("\n%s== %s ==%s\n", style("\033[1;36m"), arc, style("\033[0m"));
 }
 
-void print_test_skip(const char *stage, const char *reason)
+static void print_test_skip(const char *stage, const char *reason)
 {
     printf("  %s[SKIP]%s %s: 0/25 (%s)\n",
            style("\033[33m"), style("\033[0m"), stage, reason);
 }
 
-void print_test_total(int points, int available)
+static void print_arc_total(int points)
 {
-    printf("\n  %sArc total: %d/%d%s\n", style("\033[1;36m"), points, available, style("\033[0m"));
+    printf("\n  %sArc total: %d/150%s\n", style("\033[1;36m"), points, style("\033[0m"));
 }
 
-/* The arc's tests define the cases. This file runs the real executables. */
-static int run_program(const char *path, const char *argument, FILE *input, FILE *output, FILE *diagnostics)
+/* Run each case in its own process, whether it calls a function or an executable. */
+static int run_case(const struct test_suite *suite, const struct test_case *test,
+                    FILE *input, FILE *output, FILE *diagnostics)
 {
+    bool call_function = suite->run_exercise != NULL &&
+        (suite->standalone_project == NULL || strcmp(test->project, suite->standalone_project) != 0);
+    if (call_function && fflush(stdout) == EOF) {
+        perror("Flush test output");
+        return -1;
+    }
+
     pid_t child = fork();
     if (child == -1) {
         perror("fork");
@@ -55,7 +62,14 @@ static int run_program(const char *path, const char *argument, FILE *input, FILE
             _exit(125);
         }
         alarm(5);
-        execl(path, path, argument, (char *)NULL);
+        if (call_function) {
+            int status = suite->run_exercise(test);
+            _exit(fflush(stdout) == EOF ? 1 : status);
+        }
+
+        char path[64];
+        snprintf(path, sizeof path, "./bin/%s", test->project);
+        execl(path, path, (char *)NULL);
         perror(path);
         _exit(127);
     }
@@ -99,7 +113,7 @@ static void print_escaped_byte(int byte)
 static void print_capture(const char *label, FILE *stream)
 {
     rewind(stream);
-    printf("         %s: \"", label);
+    printf("         %-16s \"", label);
     int byte;
     size_t count = 0;
     while ((byte = fgetc(stream)) != EOF && count < 200) {
@@ -123,11 +137,11 @@ static void print_failure(int status, int expected_status, const char *expected,
             print_escaped_byte(*byte);
         }
         printf("\"\n");
-        print_capture("Actual stdout", output);
+        print_capture("Actual stdout:", output);
     }
     rewind(diagnostics);
     if (fgetc(diagnostics) != EOF) {
-        print_capture("Program stderr", diagnostics);
+        print_capture("Program stderr:", diagnostics);
     }
 }
 
@@ -137,20 +151,16 @@ static bool check_case(const struct test_suite *suite, const struct test_case *t
     FILE *output = suite->output_failure ? fopen("/dev/full", "w") : tmpfile();
     FILE *diagnostics = tmpfile();
     bool passed = false;
-    char path[64];
 
     if (input == NULL || output == NULL || diagnostics == NULL ||
         fputs(test->input, input) == EOF || fseek(input, 0, SEEK_SET) != 0) {
         perror("Prepare test files");
     } else {
-        const char *program = suite->program == NULL ? test->project : suite->program;
-        const char *argument = suite->program == NULL ? NULL : test->project;
-        snprintf(path, sizeof path, "./bin/%s", program);
-        int status = run_program(path, argument, input, output, diagnostics);
+        int status = run_case(suite, test, input, output, diagnostics);
         if (!suite->output_failure && fseek(output, 0, SEEK_SET) != 0) {
             perror("Read captured output");
         } else {
-            int expected_status = suite->output_failure ? 1 : 0;
+            int expected_status = suite->expected_status;
             passed = status != -1 && WIFEXITED(status) && WEXITSTATUS(status) == expected_status;
             passed = passed && (suite->output_failure || matches_output(output, test->expected));
             printf("  %s[%s]%s %s / %s\n", style(passed ? "\033[32m" : "\033[31m"),
@@ -211,7 +221,7 @@ static int print_scores(const struct test_suite *suite)
     return earned;
 }
 
-int run_tests(const struct test_suite *suite)
+static int run_tests(const struct test_suite *suite)
 {
     size_t passed = 0;
     size_t failed = 0;
@@ -230,4 +240,46 @@ int run_tests(const struct test_suite *suite)
 
     printf("  Cases: %zu passed, %zu failed\n", passed, failed);
     return print_scores(suite);
+}
+
+static int run_bonus(bool available, const struct test_suite *output, const struct test_suite *protection)
+{
+    int points = 0;
+    if (available) {
+        points = run_tests(output);
+    } else {
+        print_test_skip(output->label, "no bonus executable");
+    }
+
+    if (points == 25) {
+        return points + run_tests(protection);
+    }
+    print_test_skip(protection->label, "pass Bonus 1 first");
+    return points;
+}
+
+int run_arc_tests(const char *arc, const char *stage, const struct test_suite *mandatory,
+                  const struct test_suite *bonus_output, const struct test_suite *bonus_protection)
+{
+    configure_color();
+    if (stage != NULL) {
+        bool available = strcmp(stage, "--bonus") == 0;
+        if (!available && strcmp(stage, "--no-bonus") != 0) {
+            fputs("Unknown test stage.\n", stderr);
+            return 2;
+        }
+        print_arc_total(100 + run_bonus(available, bonus_output, bonus_protection));
+        return 0;
+    }
+
+    printf("\n%s== %s ==%s\n", style("\033[1;36m"), arc, style("\033[0m"));
+    int required = run_tests(mandatory);
+    if (required == 100) {
+        return 0;
+    }
+
+    print_test_skip(bonus_output->label, "pass all required checks first");
+    print_test_skip(bonus_protection->label, "pass all required checks first");
+    print_arc_total(required);
+    return 1;
 }

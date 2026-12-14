@@ -26,10 +26,6 @@ static const struct test_suite mandatory = {
 
 int main(int argc, char **argv)
 {
-    (void)argv;
-    print_test_header("Arc 1 | First Programs");
-    int required = run_tests(&mandatory);
-    int bonus = run_bonus(argc > 1);
-    print_test_total(required + bonus, 150);
-    return required != 100;
+    return run_arc_tests("Arc 1 | First Programs", argc > 1 ? argv[1] : NULL,
+                         &mandatory, &bonus_output, &bonus_protection);
 }

@@ -9,7 +9,7 @@ static struct project_score output_scores[] = {
     {.project = "bonus-game-result", .points = 25},
 };
 
-static const struct test_suite output = {
+const struct test_suite bonus_output = {
     .label = "Bonus 1 (from scratch)",
     .cases = output_cases,
     .case_count = sizeof output_cases / sizeof output_cases[0],
@@ -26,27 +26,12 @@ static struct project_score protection_scores[] = {
     {.project = "bonus-game-result", .points = 25},
 };
 
-static const struct test_suite protection = {
+const struct test_suite bonus_protection = {
     .label = "Bonus 2 (protection)",
     .cases = protection_cases,
     .case_count = sizeof protection_cases / sizeof protection_cases[0],
     .scores = protection_scores,
     .score_count = sizeof protection_scores / sizeof protection_scores[0],
+    .expected_status = 1,
     .output_failure = true,
 };
-
-int run_bonus(bool available)
-{
-    int points = 0;
-    if (available) {
-        points = run_tests(&output);
-    } else {
-        print_test_skip(output.label, "no bonus executable");
-    }
-
-    if (points == 25) {
-        return points + run_tests(&protection);
-    }
-    print_test_skip(protection.label, "pass Bonus 1 first");
-    return points;
-}

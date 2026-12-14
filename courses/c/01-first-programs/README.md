@@ -1,27 +1,27 @@
 # Arc 1 · First Programs
 
-Open a terminal in this folder. The completed programs use `printf()` to
-print text and numbers. Try changing the value after the comma and see
-what the program prints.
+## Start here
 
-[Club Title](#club-title) · [Room Sign](#room-sign) · [Seat Count](#seat-count) · [Club Poster](#club-poster) · [Game Result Card](#05--bonus-1-game-result-card) · [Protection](#bonus-2--protect-the-game-result-card)
+Open a terminal in this folder and start with Club Title. Use the table to
+find what to do and which file to edit. If you need help with your first
+compile, see the [Hello, C! walkthrough](../SUBJECT.md#first-five-minutes).
+
+| Exercise | File to edit | Points |
+| --- | --- | ---: |
+| 01 · [Club Title](#club-title) | [01-club-title.c](src/01-club-title.c) | 15 |
+| 02 · [Room Sign](#room-sign) | [02-room-sign.c](src/02-room-sign.c) | 15 |
+| 03 · [Seat Count](#seat-count) | [03-seat-count.c](src/03-seat-count.c) | 20 |
+| 04 · [Club Poster](#club-poster) | [04-club-poster.c](src/04-club-poster.c) | 50 |
+| **Required total** | | **100** |
+| 05 · [Bonus 1: Game Result Card](#05--bonus-1-game-result-card) | [05-bonus-game-result.c](src/05-bonus-game-result.c) | +25 |
+| [Bonus 2: Protect the same program](#bonus-2--protect-the-game-result-card) | Same file as Bonus 1 | +25 |
 
 ## Scoring
 
-Run `make` to see the required points, both bonus stages, and the
-total out of **150**. An exercise earns its points when all its cases pass.
-
-| Exercise | Points |
-| --- | ---: |
-| 01 · Club Title | 15 |
-| 02 · Room Sign | 15 |
-| 03 · Seat Count | 20 |
-| 04 · Club Poster | 50 |
-| **Required total** | **100** |
-| 05 · [Bonus 1: Game Result Card](#05--bonus-1-game-result-card) | +25 |
-| [Bonus 2: Protect the same program](#bonus-2--protect-the-game-result-card) | +25 |
-
-Bonus 2 unlocks after Bonus 1 passes. Both are optional.
+Run `make` after an edit to rebuild, test, and see your score out of **150**.
+An exercise earns its points when all its cases pass. Both bonuses are
+optional. `make` skips both bonus stages until all required checks pass,
+then skips Bonus 2 until Bonus 1 passes.
 
 ## Club Title
 
@@ -112,7 +112,7 @@ Match ID: 2a
 ```
 
 ```bash
-make test
+make
 ```
 
 The [normal-output check](tests/tests-bonus.c) awards 25 points for the complete
@@ -131,7 +131,7 @@ After the last `printf()`, use `fflush(stdout)` to send buffered text.
 a write failed.
 
 ```bash
-make test
+make
 ```
 
 The [protection check](tests/tests-bonus.c) sends the card to Linux's
@@ -144,4 +144,4 @@ After an edit, run `make` to rebuild the changed program and see the full score.
 Use `make clean` to remove build files or `make fclean` to remove the
 executables too.
 
-Next on the roadmap: [Numbers and Input](../SUBJECT.md#course-roadmap).
+Next arc: [Numbers and Input](../02-numbers-and-input/README.md).

@@ -3,6 +3,7 @@
 
 #include "test-runner.h"
 
-int run_bonus(bool available);
+extern const struct test_suite bonus_output;
+extern const struct test_suite bonus_protection;
 
 #endif
