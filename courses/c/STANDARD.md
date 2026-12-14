@@ -18,11 +18,11 @@ source file, executable, and check target.
 
 | What | Convention | Example |
 | --- | --- | --- |
-| Arc folder | Two-digit arc number and a lowercase, hyphenated name | `03-control-flow/` |
-| Project source | Two-digit project number from the course roadmap, followed by the project name | `src/09-ticket-fare.c` |
-| Exercise header | Use the Deep Boss name in lowercase with hyphens | `include/group-booking.h` |
+| Arc folder | Two-digit arc number and a lowercase, hyphenated name | `02-numbers-and-input/` |
+| Project source | Two-digit exercise number within the arc, followed by the exercise name | `src/01-head-count.c` |
+| Exercise header | Use the Deep Boss name in lowercase with hyphens | `include/club-check-in.h` |
 | Test files | Use `tests.h` for declarations and group cases by whether they are required | `include/tests.h`, `tests/tests-mandatory.c`, `tests/tests-bonus.c` |
-| Executable | Use the project name without its number | `bin/group-booking` |
+| Executable | Use the project name without its number | `bin/club-check-in` |
 | C functions, variables, and struct tags | Use `snake_case`. Name functions for what they do and variables for what they hold. | `fare_for_age`, `unit_price`, `struct test_case` |
 | Macros and header guards | Use `UPPER_SNAKE_CASE`. | `TICKET_BOOTH_H` |
 

@@ -28,12 +28,11 @@ to keep color in a pipe.
 | [`courses/c/`](courses/c/) | The Foundational C subject and one folder per arc. |
 | [`courses/linux/`](courses/linux/) | Linux project folders. |
 
-The first two arcs each have a `README.md` workbook, numbered C files under
+Each of the five arcs has a `README.md` workbook, numbered C files under
 `src/`, headers under `include/`, and C checks under `tests/`. First Programs
-uses one `main()` per exercise. [Numbers and Input](courses/c/02-numbers-and-input/README.md)
-puts `main()` in the Deep Boss and bonus programs. Its first three exercises
-are functions that the Deep Boss and tests can call directly.
-Arcs 3–5 are placeholder folders with `.gitkeep`.
+uses one `main()` per exercise. In the later arcs, the Deep Boss and bonus
+programs have their own `main()`. The first three exercises are functions
+that the Deep Boss and tests call directly.
 
 Use `make clean` to clear build files and `make fclean` to remove the
 binaries too.

@@ -1,5 +1,8 @@
 # Arc 1 · First Programs
 
+- **You’ll reuse** basic text editing. You can start here without knowing C.
+- **You’ll learn** to compile and run a C file and print text and numbers with `printf()`.
+
 ## Start here
 
 Open a terminal in this folder and start with Club Title. Use the table to
@@ -13,7 +16,7 @@ compile, see the [Hello, C! walkthrough](../SUBJECT.md#first-five-minutes).
 | 03 · [Seat Count](#seat-count) | [03-seat-count.c](src/03-seat-count.c) | 20 |
 | 04 · [Club Poster](#club-poster) | [04-club-poster.c](src/04-club-poster.c) | 50 |
 | **Required total** | | **100** |
-| 05 · [Bonus 1: Game Result Card](#05--bonus-1-game-result-card) | [05-bonus-game-result.c](src/05-bonus-game-result.c) | +25 |
+| 05 · [Bonus 1: Game Result Card](#05--bonus-1-game-result-card) | [05-game-result.c](src/05-game-result.c) | +25 |
 | [Bonus 2: Protect the same program](#bonus-2--protect-the-game-result-card) | Same file as Bonus 1 | +25 |
 
 ## Scoring
@@ -96,7 +99,7 @@ before running the checks.
 
 ## 05 · Bonus 1: Game Result Card
 
-Create an empty `src/05-bonus-game-result.c` and write a new program from
+Create an empty `src/05-game-result.c` and write a new program from
 scratch. Use the same ideas from the first four exercises to make a game
 result card. Print the title as plain text, then use `%s` for the player
 name, `%c` for the grade, `%d` for the score, `%%` for the percent sign, and
@@ -117,7 +120,7 @@ make
 
 The [normal-output check](tests/tests-bonus.c) awards 25 points for the complete
 card. Start with a title that compiles and runs, then add one line at a time.
-Use the [completed example](src/05-bonus-game-result.c) to compare your work
+Use the [completed example](src/05-game-result.c) to compare your work
 after trying it from scratch.
 
 ## Bonus 2 · Protect the Game Result Card

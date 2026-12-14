@@ -1,24 +1,27 @@
 # Arc 2 · Numbers and Input
 
-Start after [First Programs](../01-first-programs/README.md). In this arc,
-you'll read numbers, store them in `int` variables, and use them to make a
-club check-in report. Edit one exercise, then run `make` from this folder
-to rebuild and see your full score.
+Start after [First Programs](../01-first-programs/README.md).
+
+- **You’ll reuse** `printf()` and line breaks to format output.
+- **You’ll learn** to read whole numbers, store them in `int` variables, and use addition, division, and remainder.
+
+Edit one exercise, then run `make` from this folder to rebuild and see your score.
 
 ## Start here
 
 | Exercise | File | Points |
 | --- | --- | ---: |
-| 05 · [Head Count](#head-count) | [05-head-count.c](src/05-head-count.c) | 15 |
-| 06 · [Activity Total](#activity-total) | [06-activity-total.c](src/06-activity-total.c) | 15 |
-| 07 · [Team Size](#team-size) | [07-team-size.c](src/07-team-size.c) | 20 |
-| 08 · [Club Check-In](#club-check-in) | [08-club-check-in.c](src/08-club-check-in.c) | 50 |
-| [Bonus 1 · Study Clock](#bonus-1--study-clock) | [09-bonus-study-clock.c](src/09-bonus-study-clock.c) | +25 |
+| 01 · [Head Count](#head-count) | [01-head-count.c](src/01-head-count.c) | 15 |
+| 02 · [Activity Total](#activity-total) | [02-activity-total.c](src/02-activity-total.c) | 15 |
+| 03 · [Team Size](#team-size) | [03-team-size.c](src/03-team-size.c) | 20 |
+| 04 · [Club Check-In](#club-check-in) | [04-club-check-in.c](src/04-club-check-in.c) | 50 |
+| 05 · [Bonus 1: Study Clock](#bonus-1--study-clock) | [05-study-clock.c](src/05-study-clock.c) | +25 |
 | [Bonus 2 · Protect Study Clock](#bonus-2--protect-study-clock) | Same file as Bonus 1 | +25 |
 
-The first three exercise files define reusable functions. `make` tests each
-one directly. [Club Check-In](src/08-club-check-in.c) has its own `main()`
-that reads input and calls those functions. [Study Clock](src/09-bonus-study-clock.c)
+The [function signatures](include/club-check-in.h) are provided. Focus on
+the arithmetic inside each function. `make` tests each one directly.
+[Club Check-In](src/04-club-check-in.c) has its own `main()`
+that reads input and calls those functions. [Study Clock](src/05-study-clock.c)
 is a separate program with its own `main()`.
 
 ## Head Count
@@ -123,7 +126,7 @@ the two inputs. Check that it returns `2` before using those values.
 Write a fresh program that reads two study times on one line. Each is a
 whole number from `0` to `120` minutes. Print their total, the number of
 full hours, and the leftover minutes. Try it yourself before opening the
-[completed example](src/09-bonus-study-clock.c).
+[completed example](src/05-study-clock.c).
 
 For input `45 50`, print:
 
@@ -133,20 +136,28 @@ HOURS 1
 MINUTES 35
 ```
 
-Run `make`, then try `printf '45 50\n' | ./bin/bonus-study-clock`.
+Run `make`, then try `printf '45 50\n' | ./bin/study-clock`.
 
 ## Bonus 2 · Protect Study Clock
 
-After Bonus 1 passes, reject missing, extra, malformed, and out-of-range
-values. On bad input, print an error to stderr, print no report, and exit
-with status `1`. Normal input still works the same way.
+After Bonus 1 passes, add one check before calculating the total. If the
+program reads fewer than two numbers, print an error to stderr and exit
+with status `1`. Try `45` and `45 morning`. For both inputs, the program
+should print no report.
 
 <details>
 <summary>Hint</summary>
 
-Read one line with `fgets()`, then use `strtol()` to read each number.
-The pointer it leaves behind shows where the number ended. Check the
-separator, the two values, and the rest of the line before printing.
+Start with the same input-reading call used in Club Check-In:
+
+```c
+int first;
+int second;
+int numbers_read = scanf("%d %d", &first, &second);
+```
+
+`numbers_read` tells you how many values were stored successfully. Use that
+result to decide whether the program can calculate the report.
 
 </details>
 
@@ -158,4 +169,4 @@ Run `make` to see the [required checks](tests/tests-mandatory.c) and
 **25** for protection after the first bonus passes. `make` skips both bonus
 stages until all required checks pass.
 
-Next on the roadmap: [Ticket Booth](../SUBJECT.md#course-roadmap).
+Next arc: [Decisions](../03-decisions/README.md).

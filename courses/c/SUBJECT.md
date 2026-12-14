@@ -1,8 +1,7 @@
 # Road to Glory · Foundational C
 
-Start here if you have never written C. The course starts with editing
-one line of text. Later, you'll read input, make decisions, organize data,
-and manage memory.
+Start here if you have never written C. Begin by editing one line of text.
+You'll then read numbers, make decisions, repeat steps, and write functions.
 
 Use a text editor, a terminal, and a C compiler (`cc`). Debian on WSL or
 in a virtual machine works. Start with the compiler command below.
@@ -33,25 +32,32 @@ the message, compile again, and run it. Then open [First Programs](01-first-prog
 
 ## Course roadmap
 
-Each arc has three Micro-Projects and one Deep Boss. The boss combines
-the pieces practiced in the three exercises.
+Each arc has three Micro-Projects and one Deep Boss. Introduce each new
+construct in a Micro-Project first. The Deep Boss combines familiar pieces.
+Each workbook names the skills you'll reuse from earlier arcs and the new
+skill you'll practice in this one.
 
 The four required exercises are worth 15, 15, 20, and 50 points in order.
-[First Programs](01-first-programs/README.md#scoring) pilots two bonuses:
-25 points for a new program built from scratch, then 25 points for making
-that same program handle a failure. Bonus checks run only after all
-required checks pass. The maximum is 150.
+Each arc has two optional bonuses: 25 points for a new program built from
+scratch, then 25 points for making that same program handle a failure.
+Bonus checks run only after all required checks pass. The maximum is 150.
 
 | Arc | Focus | Micro-Projects | Deep Boss |
 | --- | --- | --- | --- |
-| [1 · First Programs](01-first-programs/) | Compile, run, and format output with `printf()` | 01 Club Title, 02 Room Sign, 03 Seat Count | 04 Club Poster |
-| [2 · Numbers and Input](02-numbers-and-input/) | Read integers, store values, and do arithmetic | 05 Head Count, 06 Activity Total, 07 Team Size | 08 Club Check-In |
-| [3 · Ticket Booth](03-control-flow/) | Make decisions, repeat steps, and call functions | 09 Ticket Fare, 10 Number the Tickets, 11 Receipt | 12 Group Booking |
-| [4 · Arrays, Strings, and Structs](04-arrays-strings-structs/) | Store and search related values | 13 Score Table, 14 Normalize Label, 15 Find Label | 16 Roster Report |
-| [5 · Pointers and Dynamic Memory](05-pointers-and-memory/) | Pass addresses and manage heap storage | 17 Min Max, 18 Heap Scores, 19 Grow List | 20 Inventory |
+| [1 · First Programs](01-first-programs/) | Compile, run, and format output with `printf()` | Club Title, Room Sign, Seat Count | Club Poster |
+| [2 · Numbers and Input](02-numbers-and-input/) | Read integers, store values, and do arithmetic | Head Count, Activity Total, Team Size | Club Check-In |
+| [3 · Decisions](03-decisions/) | Make choices with `if` and `else` | Fare Band, Seat Check, Opening Hours | Booking Decision |
+| [4 · Loops](04-loops/) | Repeat steps and decide when to stop | Number the Tickets, Add Sales, Stop at Closing | Ticket Session |
+| [5 · Designing Functions](05-functions/) | Choose parameters, return values, and responsibilities | Fare Function, Ticket Printer, Receipt Function | Ticket Booth |
 
-The first two arcs have workbooks, completed programs, and C checks.
-Arcs 3–5 are placeholders.
+Exercise numbers restart in each arc. Files `01`–`03` are the
+Micro-Projects, `04` is the Deep Boss, and `05` is the bonus program for
+both bonus stages.
+
+Arcs 2–4 provide the function signatures so learners can focus on
+arithmetic, decisions, and loops. Arc 5 asks learners to design the
+functions that organize work they already know. Arrays, strings as data,
+structs, pointers, and heap memory are topics for a follow-on course.
 
 ## Build, check, and submit
 
@@ -61,8 +67,9 @@ breaks as well as values. Input values stay within the stated ranges.
 
 Each runnable arc keeps project sources under `src/`, headers under
 `include/`, and C cases under `tests/`. First Programs has one `main()` per
-exercise. In Numbers and Input, the first three exercises define reusable
-functions. The Deep Boss reads input in its own `main()` and calls them.
+exercise. Numbers and Input provides the function signatures and input
+setup so learners can focus on variables and arithmetic. The Deep Boss
+reads input in its own `main()` and calls the three exercise functions.
 The bonus has its own `main()` too.
 
 | Command | What it does |
@@ -71,7 +78,7 @@ The bonus has its own `main()` too.
 | `make clean` | Removes intermediate build files and test executables. |
 | `make fclean` | Also removes the exercise executables. |
 
-Run these commands from the repository root or from either runnable arc folder.
+Run these commands from the repository root or from any arc folder.
 Use the printed result to tell whether the build and checks passed. The
 practice command returns to the prompt after reporting a failure. The
 tests award up to 100 required points and 50 bonus points.

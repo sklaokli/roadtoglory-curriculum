@@ -1,12 +1,12 @@
 #include "tests.h"
 
 static const struct test_case output_cases[] = {
-    {"bonus-game-result", "complete game result card", "",
+    {"game-result", "complete game result card", "",
      "Game Result\nPlayer: Ada\nGrade: B\nScore: 24\nAccuracy: 100%\nMatch ID: 2a\n"},
 };
 
 static struct project_score output_scores[] = {
-    {.project = "bonus-game-result", .points = 25},
+    {.project = "game-result", .points = 25},
 };
 
 const struct test_suite bonus_output = {
@@ -19,11 +19,11 @@ const struct test_suite bonus_output = {
 
 /* /dev/full simulates a write failure while printing the card. */
 static const struct test_case protection_cases[] = {
-    {"bonus-game-result", "stdout rejects the game result card", "", NULL},
+    {"game-result", "stdout rejects the game result card", "", NULL},
 };
 
 static struct project_score protection_scores[] = {
-    {.project = "bonus-game-result", .points = 25},
+    {.project = "game-result", .points = 25},
 };
 
 const struct test_suite bonus_protection = {
