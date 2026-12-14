@@ -1,0 +1,34 @@
+# Road to Glory C Standard
+
+A short standard for writing and reviewing course code, inspired by [42’s Norm](https://github.com/42School/norminette/blob/master/pdf/en.norm.tex).
+
+## Code
+
+1. Use C17. Build without warnings and pass the arc’s C checks.
+2. Use four spaces for indentation and braces around control blocks.
+3. Keep each function focused. Use a helper when it makes the steps easier to read or test.
+4. Use `int` for ordinary whole numbers when the inputs and every intermediate result fit. Use `size_t` for sizes and counts returned by library functions. Choose a wider integer type when the stated range requires it.
+5. Check input conversions before using the values. Send results to stdout and diagnostics to stderr. Return `0` on success and a nonzero status on failure.
+6. Comment on reasoning a reader needs, such as a bound or who frees allocated memory. Let clear code explain what it does.
+
+## Naming convention
+
+Use descriptive English names. Keep the same project name in the workbook,
+source file, executable, and check target.
+
+| What | Convention | Example |
+| --- | --- | --- |
+| Arc folder | Two-digit arc number and a lowercase, hyphenated name | `01-control-flow/` |
+| Project source | Two-digit project number from the course roadmap, followed by the project name | `src/01-ticket-fare.c` |
+| Shared header or support file | Lowercase words separated by hyphens | `includes/ticket-booth.h`, `tests/run-ticket-fare.c` |
+| Executable and check target | Use the project name without its number | `bin/ticket-fare`, `make check-ticket-fare` |
+| C functions, variables, and struct tags | Use `snake_case`. Name functions for what they do and variables for what they hold. | `fare_for_age`, `unit_price`, `struct test_case` |
+| Macros and header guards | Use `UPPER_SNAKE_CASE`. | `TICKET_BOOTH_H` |
+
+## Assignments and checks
+
+- State the goal, input, output, and bounds. Show one example learners can run.
+- Keep input ranges small enough to teach the intended skill. Introduce wider types when numeric range is part of the lesson.
+- Write C checks for a normal case and the boundaries that change the result. Compare the full output, including its final newline.
+
+During Self-defense, point to the code that handles one boundary and explain why your chosen type can hold the result.
