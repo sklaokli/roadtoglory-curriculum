@@ -19,7 +19,7 @@ source file, executable, and check target.
 | What | Convention | Example |
 | --- | --- | --- |
 | Module folder | Two-digit module number and a lowercase, hyphenated name | `02-numbers-and-input/` |
-| Module source | Two-digit task number within the module, followed by its name | `src/01-head-count.c` |
+| Module source | Two-digit assignment number within the module, followed by its name | `src/01-head-count.c` |
 | Module header | Use the Milestone name in lowercase with hyphens | `include/club-check-in.h` |
 | Test files | Use `tests.h` for declarations and group cases by whether they are required | `include/tests.h`, `tests/tests-mandatory.c`, `tests/tests-bonus.c` |
 | Executable | Use the assignment name without its number | `bin/club-check-in` |

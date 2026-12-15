@@ -32,16 +32,16 @@ the message, compile again, and run it. Then open [First Programs](01-first-prog
 
 ## Course roadmap
 
-Each module has three Exercises and one Milestone. Exercises introduce
-individual skills. The Milestone combines them.
-Each workbook names the skills you'll reuse from earlier modules and the new
-skill you'll practice in this one.
+Each module has three Exercises that build individual skills and one
+Milestone that combines them. Start by checking the prerequisite skills
+in the workbook. Work through the example before attempting the Milestone,
+then use the Self-check to verify that you can explain your result.
 
-The three Exercises are worth 15, 15, and 20 points. The Milestone is worth
-50 points.
-Each module has two optional bonuses: 25 points for building a new program
-from a minimal starter, then 25 points for making it handle a failure.
-Bonus checks run only after all required checks pass. The maximum is 150.
+The three Exercises are worth 15, 15, and 20 points. The Milestone is
+worth 50 points. When all required checks pass, `make` marks the module
+complete. Each module has two optional Bonuses worth up to 50 points in
+total. Bonus checks run after the required checks pass, and their score
+is shown separately.
 
 | Module | Focus | Exercises | Milestone |
 | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ Bonus checks run only after all required checks pass. The maximum is 150.
 | [4 · Loops](04-loops/) | Repeat steps and decide when to stop | Number the Tickets, Add Sales, Stop at Closing | Ticket Session |
 | [5 · Designing Functions](05-functions/) | Choose parameters, return values, and responsibilities | Fare Function, Ticket Printer, Receipt Function | Ticket Booth |
 
-Exercise numbers restart in each module. Files `01`–`03` are the
+Assignment numbers restart in each module. Files `01`–`03` are the
 Exercises, `04` is the Milestone, and `05` is the bonus program for
 both bonus stages.
 
@@ -59,10 +59,11 @@ After Module 5, build the [Score Summary CLI Course Project](PROJECT.md).
 You'll put input, decisions, loops, output formatting, and function design
 together in one stand-alone program.
 
-Modules 2–4 provide the function signatures so learners can focus on
-arithmetic, decisions, and loops. Module 5 asks learners to design the
-functions that organize work they already know. Arrays, strings as data,
-structs, pointers, and heap memory are topics for a follow-on course.
+Modules 2–4 provide function signatures so you can focus on arithmetic,
+decisions, and loops. In Module 5, sketch the job, parameters, and return
+value first, then use the provided names for the checks. Choose the
+signatures for any helpers you add. Arrays, strings as data, structs,
+pointers, and heap memory are topics for a follow-on course.
 
 ## Build, check, and submit
 
@@ -76,7 +77,7 @@ Edit the active code around the `TODO` comments. A line like
 Remove that line when your code starts using the parameter. Some starters
 also have a temporary return value to replace.
 
-Each runnable module keeps its starter sources under `src/`, headers under
+Each runnable module keeps assignment sources under `src/`, headers under
 `include/`, and C cases under `tests/`. First Programs has one `main()` per
 exercise. Numbers and Input provides the function signatures and input
 setup so learners can focus on variables and arithmetic. The Milestone

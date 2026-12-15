@@ -6,9 +6,16 @@ Start after [Decisions](../03-decisions/README.md). Use the
 - **You’ll reuse** integer input, addition, and conditions.
 - **You’ll learn** to repeat a step, keep a running total, and stop when a condition or an input value tells you to.
 
+## Before you start
+
+You should be able to read an integer, check whether the input succeeded,
+and use a condition to decide what happens next. In a scratch program,
+try `scanf("%d", &number)` with an `int number`. Run it with `7` and
+with `word`. Check whether the return value is `1` before using `number`.
+
 ## Start here
 
-| Exercise | File | Points |
+| Assignment | File | Points |
 | --- | --- | ---: |
 | 01 · [Number the Tickets](#number-the-tickets) | [01-number-the-tickets.c](src/01-number-the-tickets.c) | 15 |
 | 02 · [Add Sales](#add-sales) | [02-add-sales.c](src/02-add-sales.c) | 15 |
@@ -47,16 +54,26 @@ return how many codes came before it. There are at most ten codes, and
 
 For input `11 12 0`, return `2`. If `0` comes first, return `0`.
 
+## Worked example · Trace a full ticket session
+
+Read `2 20 40 71 0` from left to right.
+
+1. `2` tells Add Sales to read exactly two prices. The running total
+   goes from `0` to `20` to `60`.
+2. Stop at Closing reads `71` and counts one walk-up. It then reads `0`
+   and stops before increasing the count again.
+3. Number the Tickets prints three tickets for the two advance admissions
+   and one walk-up. The report shows advance sales of `60` and one walk-up.
+
 ## Ticket Session
 
 **Milestone**
 
-Read an advance ticket count from `0` to `10`, the prices for those tickets,
-and then up to ten walk-up ticket codes ending in `0`. Reuse Add Sales for
-the prices, Stop at Closing for the walk-up count, and Number the Tickets
-for all admissions. If either input-reading helper returns `-1`, print an
-error to stderr and return `1` before printing any tickets or summary.
-Print the advance sales total and the walk-up count after the tickets.
+Read an advance ticket count from `0` to `10`, the prices for those
+tickets, and then up to ten walk-up codes ending in `0`. Reuse the three
+Exercises. Print the advance sales total and the walk-up count after the
+tickets. If Add Sales or Stop at Closing returns `-1`, report the error
+to stderr and exit with status `1` before printing any tickets or summary.
 
 ```bash
 make
@@ -107,6 +124,22 @@ and `12` after the second, and `0` and `73` after the third.
 Change the loop limit to one and try just `0`. The count is `1` and both
 values are `0`. With a limit of zero, the count is `0` and there is no
 minimum or maximum to report.
+
+</details>
+
+## You’re done when
+
+Pass Number the Tickets, Add Sales, Stop at Closing, and Ticket Session.
+Trace a run and explain what controls each loop.
+
+<details>
+<summary>Self-check · Why does <code>2 20 40 71 0</code> print three tickets? What happens if input ends after <code>71</code>?</summary>
+
+The first number accounts for two advance admissions. The walk-up loop
+counts `71` as one admission and uses `0` only as the closing signal. If
+input ends after `71`, Stop at Closing returns `-1`. Ticket Session reports
+the missing closing code to stderr and exits with status `1`, with no
+tickets or summary on stdout.
 
 </details>
 

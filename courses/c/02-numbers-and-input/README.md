@@ -7,9 +7,15 @@ Start after [First Programs](../01-first-programs/README.md).
 
 Edit one exercise, then run `make` from this folder to rebuild and see your score.
 
+## Before you start
+
+From First Programs, you should be able to compile a program and use
+`printf()` with `%d`. As a warm-up, change one number in Seat Count,
+predict the new output, run it, then restore the original value.
+
 ## Start here
 
-| Exercise | File | Points |
+| Assignment | File | Points |
 | --- | --- | ---: |
 | 01 · [Head Count](#head-count) | [01-head-count.c](src/01-head-count.c) | 15 |
 | 02 · [Activity Total](#activity-total) | [02-activity-total.c](src/02-activity-total.c) | 15 |
@@ -91,6 +97,14 @@ With whole numbers, `9 / 4` gives `2` and `9 % 4` gives the remainder `1`.
 
 </details>
 
+## Worked example · Turn two counts into a team report
+
+With input `2 7`, a call to `scanf("%d %d", &morning, &afternoon)`
+stores both values and returns `2`. That return value counts the inputs
+read. Activity Total adds the two stored values to get `9`. Head Count
+uses `9` for the student count. Team Size uses `9 / 4` for two full teams
+and `9 % 4` for one student left over.
+
 ## Club Check-In
 
 **Milestone**
@@ -121,7 +135,7 @@ the two inputs. Check that it returns `2` before using those values.
 
 </details>
 
-### Practice · Print a fractional average
+## Practice · Print a fractional average
 
 Team Size uses whole-number division. For an average, you often need
 the fractional part. Compare these two lines in a scratch program.
@@ -180,7 +194,20 @@ result to decide whether the program can calculate the report.
 
 </details>
 
-## Self-check
+## You’re done when
+
+Pass Head Count, Activity Total, Team Size, and Club Check-In. Explain
+how the same total reaches both parts of the report.
+
+<details>
+<summary>Self-check · What changes between <code>7 0</code> and <code>7 morning</code>?</summary>
+
+For `7 0`, the input call returns `2`. The report shows seven students,
+one full team, and three left over. For `7 morning`, the call returns
+`1`. Club Check-In reports an input error before calculating a total or
+printing the report.
+
+</details>
 
 <details>
 <summary>Predict what <code>printf("%d %d\n", 9 / 4, 9 % 4);</code> prints.</summary>
@@ -209,10 +236,8 @@ discarded the fraction before the cast. Use `(double)total / count` and
 
 </details>
 
-## Finish the module
-
 Run `make` to see the [required checks](tests/tests-mandatory.c) and
-[bonus checks](tests/tests-bonus.c). The required exercises are worth
+[bonus checks](tests/tests-bonus.c). The Exercises and Milestone are worth
 **100 points**. Study Clock earns **25** for normal output and another
 **25** for protection after the first bonus passes. `make` skips both bonus
 stages until all required checks pass.

@@ -5,13 +5,20 @@ Start after [Loops](../04-loops/README.md).
 - **You’ll reuse** integer input, fare decisions, counted loops, and formatted output.
 - **You’ll learn** to choose what a function takes, what it returns, and which work belongs in the caller.
 
-Sketch the function's inputs, return value, and job before opening the
+## Before you start
+
+You should be able to trace a counted loop, follow a function call, and
+explain why a program saves a return value. Revisit Ticket Session and
+identify which functions read input, which return values to `main()`,
+and which print output.
+
+Sketch each function's inputs, return value, and job before opening the
 [public declarations](include/ticket-booth.h). Use those names to run the
 checks. You choose any helpers you need inside the exercise.
 
 ## Start here
 
-| Exercise | File | Points |
+| Assignment | File | Points |
 | --- | --- | ---: |
 | 01 · [Fare Function](#fare-function) | [01-fare-function.c](src/01-fare-function.c) | 15 |
 | 02 · [Ticket Printer](#ticket-printer) | [02-ticket-printer.c](src/02-ticket-printer.c) | 15 |
@@ -47,6 +54,15 @@ For two tickets at `20` each, print:
 COUNT 2
 TOTAL 40
 ```
+
+## Worked example · Follow the fare through the program
+
+With input `2 1`, `main()` asks Fare Function for the type `2` price and
+gets `40` back. It gives Ticket Printer ticket number `1` and price
+`40`, which produces `TICKET 1: 40`. It then gives Receipt Function the
+quantity `1` and the same unit price. The receipt shows `COUNT 1` and
+`TOTAL 40`. The caller decides when to print and shares the fare between
+the two printing functions.
 
 ## Ticket Booth
 
@@ -94,6 +110,21 @@ After normal output passes, reject missing values, words in place of
 numbers, and integer values outside the allowed ranges. Check the pack
 size before dividing so `0` can never be used as the divisor. On error,
 print a message to stderr, print no report, and return `1`.
+
+## You’re done when
+
+Pass Fare Function, Ticket Printer, Receipt Function, and Ticket Booth.
+Pick one function and explain what it receives, what it does, and what
+the caller gets back.
+
+<details>
+<summary>Self-check · For <code>2 0</code>, which functions run and what is printed?</summary>
+
+`main()` looks up the type `2` fare and gets `40`. The loop runs zero
+times, so Ticket Printer never runs. Receipt Function still receives the
+quantity and fare and prints `COUNT 0` and `TOTAL 0`.
+
+</details>
 
 ## Course Project
 

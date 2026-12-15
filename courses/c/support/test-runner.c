@@ -32,11 +32,6 @@ static void print_test_skip(const char *stage, const char *reason)
            style("\033[33m"), style("\033[0m"), stage, reason);
 }
 
-static void print_module_total(int points)
-{
-    printf("\n  %sModule total: %d/150%s\n", style("\033[1;36m"), points, style("\033[0m"));
-}
-
 /* Run each case in its own process, whether it calls a function or an executable. */
 static int run_case(const struct test_suite *suite, const struct test_case *test,
                     FILE *input, FILE *output, FILE *diagnostics)
@@ -222,7 +217,7 @@ static int print_scores(const struct test_suite *suite)
     int available = 0;
 
     if (suite->score_count > 1) {
-        printf("  Points by exercise\n");
+        printf("  Points by assignment\n");
     }
     for (size_t index = 0; index < suite->score_count; index++) {
         const struct project_score *score = &suite->scores[index];
@@ -289,18 +284,19 @@ int run_arc_tests(const char *arc, const char *stage, const struct test_suite *m
             fputs("Unknown test stage.\n", stderr);
             return 2;
         }
-        print_module_total(100 + run_bonus(available, bonus_output, bonus_protection));
+        int bonus = run_bonus(available, bonus_output, bonus_protection);
+        printf("\n  Bonus score: %d/50 (optional)\n", bonus);
         return 0;
     }
 
     printf("\n%s== %s ==%s\n", style("\033[1;36m"), arc, style("\033[0m"));
     int required = run_tests(mandatory);
     if (required == 100) {
+        printf("  %sModule complete. Bonuses are optional.%s\n",
+               style("\033[1;32m"), style("\033[0m"));
         return 0;
     }
 
-    print_test_skip(bonus_output->label, "pass all required checks first");
-    print_test_skip(bonus_protection->label, "pass all required checks first");
-    print_module_total(required);
+    printf("  Bonus checks run after the required checks pass.\n");
     return 1;
 }
