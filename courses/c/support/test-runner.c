@@ -32,9 +32,9 @@ static void print_test_skip(const char *stage, const char *reason)
            style("\033[33m"), style("\033[0m"), stage, reason);
 }
 
-static void print_arc_total(int points)
+static void print_module_total(int points)
 {
-    printf("\n  %sArc total: %d/150%s\n", style("\033[1;36m"), points, style("\033[0m"));
+    printf("\n  %sModule total: %d/150%s\n", style("\033[1;36m"), points, style("\033[0m"));
 }
 
 /* Run each case in its own process, whether it calls a function or an executable. */
@@ -289,7 +289,7 @@ int run_arc_tests(const char *arc, const char *stage, const struct test_suite *m
             fputs("Unknown test stage.\n", stderr);
             return 2;
         }
-        print_arc_total(100 + run_bonus(available, bonus_output, bonus_protection));
+        print_module_total(100 + run_bonus(available, bonus_output, bonus_protection));
         return 0;
     }
 
@@ -301,6 +301,6 @@ int run_arc_tests(const char *arc, const char *stage, const struct test_suite *m
 
     print_test_skip(bonus_output->label, "pass all required checks first");
     print_test_skip(bonus_protection->label, "pass all required checks first");
-    print_arc_total(required);
+    print_module_total(required);
     return 1;
 }

@@ -1,4 +1,4 @@
-# Arc 1 · First Programs
+# Module 1 · First Programs
 
 - **You’ll reuse** basic text editing. You can start here without knowing C.
 - **You’ll learn** to compile and run a C file and print text and numbers with `printf()`.
@@ -74,12 +74,10 @@ make
 
 ## Club Poster
 
-**Deep Boss**
+**Milestone**
 
 [04-club-poster.c](src/04-club-poster.c) combines the title, room sign,
-and seat count. The room code adds `%x`, which prints a number in
-hexadecimal. In `printf("Room code: %x\n", 26u);`, `26u` is an unsigned
-whole number, and `%x` prints it as `1a`.
+and seat count. Use `%d` for the room code, just as you did for the seat count.
 
 ```text
 Code Club
@@ -87,7 +85,7 @@ Room A
 Time: 10:00
 Seats: 24
 Full: 100%
-Room code: 1a
+Room code: 26
 ```
 
 ```bash
@@ -95,16 +93,16 @@ make
 ./bin/club-poster
 ```
 
-Try `16u` for the room code and see what `%x` prints. Restore `26u`
-before running the checks.
-
 ## 05 · Bonus 1: Game Result Card
 
 Open [05-game-result.c](src/05-game-result.c) and write the code in
-`main()`. Use the same ideas from the first four exercises to make a game
+`main()`. Build on the required exercises and Milestone to make a game
 result card. Print the title as plain text, then use `%s` for the player
 name, `%c` for the grade, `%d` for the score, `%%` for the percent sign, and
-`%x` to print the match number `42u` as `2a`. Use the values in the example.
+`%x` to print the match number in hexadecimal. In
+`printf("Match ID: %x\n", 42u);`, the `u` makes `42u` an unsigned integer
+and `%x` prints it as `2a`. Try `16u` to see how hexadecimal represents
+sixteen, then restore `42u` before running the checks.
 
 ```text
 Game Result
@@ -139,11 +137,39 @@ make
 The [protection check](tests/tests-bonus.c) sends the card to Linux's
 `/dev/full`, which rejects writes. The command checks normal output first.
 
-## Finish the arc
+## Self-check
+
+<details>
+<summary>Predict the output of <code>printf("Ready: %d%%\n", 75);</code>.</summary>
+
+It prints `Ready: 75%` followed by a newline. The `%d` takes the argument
+`75`, and `%%` prints one literal percent sign without taking an argument.
+
+</details>
+
+<details>
+<summary>Spot the bug in <code>printf("Room %s\n", 'A');</code>.</summary>
+
+`'A'` is a single character and needs `%c`. Use
+`printf("Room %c\n", 'A');`. The `%s` format expects a string such as `"A"`.
+
+</details>
+
+<details>
+<summary>Fix a title that runs into the next line of output.</summary>
+
+Suppose a title is printed with `printf("Code Club");` and the next call
+prints `Room A\n`. Add `\n` either at the end of the title or at the start
+of the room call. Run your version and check that the two lines are
+separate with no blank line between them.
+
+</details>
+
+## Finish the module
 
 After an edit, run `make` to rebuild the changed program and see the full score. The
 [C test cases](tests/tests-mandatory.c) show the exact required output.
 Use `make clean` to remove build files or `make fclean` to remove the
 executables too.
 
-Next arc: [Numbers and Input](../02-numbers-and-input/README.md).
+Next module: [Numbers and Input](../02-numbers-and-input/README.md).

@@ -1,4 +1,4 @@
-# Arc 3 · Decisions
+# Module 3 · Decisions
 
 Start after [Numbers and Input](../02-numbers-and-input/). Use the
 [provided function signatures](include/booking-decision.h).
@@ -48,8 +48,10 @@ Use `&&` to require both conditions: at or after opening, and before closing.
 
 ## Booking Decision
 
+**Milestone**
+
 Read four integers in order: `age requested available hour`. Use the
-same bounds as the Micro-Projects.
+same bounds as the Exercises.
 
 1. Print `CLOSED` if the venue is closed.
 2. Otherwise, print `SOLD OUT` if the request exceeds the available seats.
@@ -86,4 +88,4 @@ in place of numbers, and integers outside the stated ranges. For example,
 print no pass or status line. The numeric values in these tests fit in an
 `int`.
 
-Next arc: [Loops](../04-loops/README.md).
+Next module: [Loops](../04-loops/README.md).

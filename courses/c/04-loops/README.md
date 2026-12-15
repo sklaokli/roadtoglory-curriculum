@@ -1,4 +1,4 @@
-# Arc 4 · Loops
+# Module 4 · Loops
 
 Start after [Decisions](../03-decisions/README.md). Use the
 [provided function signatures](include/ticket-session.h).
@@ -49,9 +49,13 @@ For input `11 12 0`, return `2`. If `0` comes first, return `0`.
 
 ## Ticket Session
 
-Read an advance ticket count, the prices for those tickets, and then the
-walk-up ticket codes ending in `0`. Reuse Add Sales for the prices, Stop at
-Closing for the walk-up count, and Number the Tickets for all admissions.
+**Milestone**
+
+Read an advance ticket count from `0` to `10`, the prices for those tickets,
+and then up to ten walk-up ticket codes ending in `0`. Reuse Add Sales for
+the prices, Stop at Closing for the walk-up count, and Number the Tickets
+for all admissions. If either input-reading helper returns `-1`, print an
+error to stderr and return `1` before printing any tickets or summary.
 Print the advance sales total and the walk-up count after the tickets.
 
 ```bash
@@ -85,4 +89,25 @@ value, words in place of a time, times outside `1..120`, and an eleventh
 session. The numeric values in these tests fit in an `int`. On error, write
 a message to stderr, print no summary, and return `1`.
 
-Next arc: [Designing Functions](../05-functions/README.md).
+## Practice · Track the smallest and largest score
+
+In a scratch program, read three scores and print the running minimum and
+maximum each time you accept a score. Try `12, 0, 73`. Start with a count
+of zero. When you accept the first score, use it to initialize both the
+minimum and the maximum.
+For each later score, compare it with both values and update whichever
+bound it changes. Increment the count for each accepted score.
+
+<details>
+<summary>Check your trace.</summary>
+
+The minimum and maximum are `12` and `12` after the first score, `0`
+and `12` after the second, and `0` and `73` after the third.
+
+Change the loop limit to one and try just `0`. The count is `1` and both
+values are `0`. With a limit of zero, the count is `0` and there is no
+minimum or maximum to report.
+
+</details>
+
+Next module: [Designing Functions](../05-functions/README.md).

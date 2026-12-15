@@ -4,7 +4,7 @@ A short standard for writing and reviewing course code, inspired by [42’s Norm
 
 ## Code
 
-1. Use C17. Build without warnings and pass the arc’s C checks.
+1. Use C17. Build without warnings and pass the module’s C checks.
 2. Use four spaces for indentation and braces around control blocks.
 3. Keep each function focused. Use a helper when it makes the steps easier to read or test.
 4. Use `int` for ordinary whole numbers when the inputs and every intermediate result fit. Use `size_t` for sizes and counts returned by library functions. Choose a wider integer type when the stated range requires it.
@@ -13,16 +13,16 @@ A short standard for writing and reviewing course code, inspired by [42’s Norm
 
 ## Naming convention
 
-Use descriptive English names. Keep the same project name in the workbook,
+Use descriptive English names. Keep the same assignment name in the workbook,
 source file, executable, and check target.
 
 | What | Convention | Example |
 | --- | --- | --- |
-| Arc folder | Two-digit arc number and a lowercase, hyphenated name | `02-numbers-and-input/` |
-| Project source | Two-digit exercise number within the arc, followed by the exercise name | `src/01-head-count.c` |
-| Exercise header | Use the Deep Boss name in lowercase with hyphens | `include/club-check-in.h` |
+| Module folder | Two-digit module number and a lowercase, hyphenated name | `02-numbers-and-input/` |
+| Module source | Two-digit task number within the module, followed by its name | `src/01-head-count.c` |
+| Module header | Use the Milestone name in lowercase with hyphens | `include/club-check-in.h` |
 | Test files | Use `tests.h` for declarations and group cases by whether they are required | `include/tests.h`, `tests/tests-mandatory.c`, `tests/tests-bonus.c` |
-| Executable | Use the project name without its number | `bin/club-check-in` |
+| Executable | Use the assignment name without its number | `bin/club-check-in` |
 | C functions, variables, and struct tags | Use `snake_case`. Name functions for what they do and variables for what they hold. | `fare_for_age`, `unit_price`, `struct test_case` |
 | Macros and header guards | Use `UPPER_SNAKE_CASE`. | `TICKET_BOOTH_H` |
 
