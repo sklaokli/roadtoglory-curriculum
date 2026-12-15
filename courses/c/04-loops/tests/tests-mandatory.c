@@ -59,6 +59,6 @@ static const struct test_suite mandatory = {
 
 int main(int argc, char **argv)
 {
-    return run_arc_tests("Arc 4 | Loops", argc > 1 ? argv[1] : NULL,
+    return run_arc_tests("Module 4 | Loops", argc > 1 ? argv[1] : NULL,
                          &mandatory, &bonus_output, &bonus_protection);
 }

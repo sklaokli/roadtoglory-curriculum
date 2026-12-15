@@ -1,4 +1,4 @@
-# Arc 5 · Designing Functions
+# Module 5 · Designing Functions
 
 Start after [Loops](../04-loops/README.md).
 
@@ -50,6 +50,8 @@ TOTAL 40
 
 ## Ticket Booth
 
+**Milestone**
+
 Imagine these steps were all written inside `main()`: read the input,
 choose a fare, print a ticket for each person, and print a receipt. Trace
 that version on paper, then mark the pieces that belong in a function.
@@ -93,8 +95,8 @@ numbers, and integer values outside the allowed ranges. Check the pack
 size before dividing so `0` can never be used as the divisor. On error,
 print a message to stderr, print no report, and return `1`.
 
-## Finish the course
+## Course Project
 
-Run `make` from the repository root to see the scores for all five arcs.
-Try explaining one function: what the caller gives it, what the function
-does, and what the caller gets back.
+Run `make` from the repository root to see the scores for all five modules.
+Then build the [Score Summary CLI](../PROJECT.md) to apply the skills from
+all five modules in one program.

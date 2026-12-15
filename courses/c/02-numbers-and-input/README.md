@@ -1,4 +1,4 @@
-# Arc 2 · Numbers and Input
+# Module 2 · Numbers and Input
 
 Start after [First Programs](../01-first-programs/README.md).
 
@@ -93,7 +93,7 @@ With whole numbers, `9 / 4` gives `2` and `9 % 4` gives the remainder `1`.
 
 ## Club Check-In
 
-**Deep Boss**
+**Milestone**
 
 **Build.** Read the morning and afternoon counts. Use Activity Total to add
 them, Head Count to print the number of students, and Team Size to print the
@@ -120,6 +120,25 @@ and Team Size. In `main()`, `scanf("%d %d", &morning, &afternoon)` reads
 the two inputs. Check that it returns `2` before using those values.
 
 </details>
+
+### Practice · Print a fractional average
+
+Team Size uses whole-number division. For an average, you often need
+the fractional part. Compare these two lines in a scratch program.
+
+```c
+int total = 1;
+int count = 2;
+
+printf("%d\n", total / count);
+printf("%.2f\n", (double)total / count);
+```
+
+The first prints `0` because dividing two integers discards the fraction.
+`(double)total` converts the total before division, so the second prints
+`0.50`. The `.2` in `%.2f` prints two digits after the decimal point.
+Change the values to `total = 7` and `count = 4` and check for `1.75`.
+Only calculate an average when the count is greater than zero.
 
 ## Bonus 1 · Study Clock
 
@@ -161,7 +180,36 @@ result to decide whether the program can calculate the report.
 
 </details>
 
-## Finish the arc
+## Self-check
+
+<details>
+<summary>Predict what <code>printf("%d %d\n", 9 / 4, 9 % 4);</code> prints.</summary>
+
+It prints `2 1` followed by a newline. Two full groups of four fit in
+nine, with one left over.
+
+</details>
+
+<details>
+<summary>Spot the bug when Club Check-In receives <code>5 morning</code>.</summary>
+
+If the program uses both variables without checking `scanf`'s return
+value, it may use an uninitialized afternoon count. The call returns
+`1` for this input. Check that it returns `2` before calculating a total.
+
+</details>
+
+<details>
+<summary>Fix an average that prints <code>1.00</code> for a total of 7 and a count of 4.</summary>
+
+If the expression is `(double)(total / count)`, integer division already
+discarded the fraction before the cast. Use `(double)total / count` and
+`%.2f`. Run it with totals of `7` and `8` and a count of `4`. Check for
+`1.75` and `2.00`, respectively.
+
+</details>
+
+## Finish the module
 
 Run `make` to see the [required checks](tests/tests-mandatory.c) and
 [bonus checks](tests/tests-bonus.c). The required exercises are worth
@@ -169,4 +217,4 @@ Run `make` to see the [required checks](tests/tests-mandatory.c) and
 **25** for protection after the first bonus passes. `make` skips both bonus
 stages until all required checks pass.
 
-Next arc: [Decisions](../03-decisions/README.md).
+Next module: [Decisions](../03-decisions/README.md).

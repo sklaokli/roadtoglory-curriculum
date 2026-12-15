@@ -6,7 +6,7 @@ static const struct test_case cases[] = {
     {"room-sign", "room letter and time on separate lines", "", "Room A\nTime: 10:00\n"},
     {"seat-count", "decimal count and literal percent sign", "", "Seats: 24\nFull: 100%\n"},
     {"club-poster", "complete poster in order", "",
-     "Code Club\nRoom A\nTime: 10:00\nSeats: 24\nFull: 100%\nRoom code: 1a\n"},
+     "Code Club\nRoom A\nTime: 10:00\nSeats: 24\nFull: 100%\nRoom code: 26\n"},
 };
 
 static struct project_score scores[] = {
@@ -26,6 +26,6 @@ static const struct test_suite mandatory = {
 
 int main(int argc, char **argv)
 {
-    return run_arc_tests("Arc 1 | First Programs", argc > 1 ? argv[1] : NULL,
+    return run_arc_tests("Module 1 | First Programs", argc > 1 ? argv[1] : NULL,
                          &mandatory, &bonus_output, &bonus_protection);
 }
