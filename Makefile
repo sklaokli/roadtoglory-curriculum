@@ -1,9 +1,12 @@
-.DEFAULT_GOAL := all
-RUNNABLE_ARCS := 01-first-programs 02-numbers-and-input 03-decisions 04-loops 05-functions
+COURSE ?= c-foundations
 
-.PHONY: all clean fclean
+.PHONY: verify export clean fclean
 
-all clean fclean:
-	@status=0; for arc in $(RUNNABLE_ARCS); do \
-		$(MAKE) --no-print-directory -C courses/c/$$arc $@ || status=1; \
-	done; exit $$status
+verify:
+	@PYTHONDONTWRITEBYTECODE=1 python3 tools/verify-course.py
+
+export:
+	@PYTHONDONTWRITEBYTECODE=1 python3 tools/export-course.py $(COURSE)
+
+clean fclean:
+	@$(MAKE) --no-print-directory -C courses/$(COURSE)/student $@

@@ -1,36 +1,38 @@
-# Road to Glory
+# Road to Glory (HQ)
 
-Road to Glory is a programming curriculum. You build small programs,
-check how they behave, and explain your own code.
+All-in-one headquarters repository for Road to Glory: curriculum, shared
+harnesses, docs, ideas, pilot/business operations, and agent workflows.
 
-## Start here
+> **Export boundary:** This repository root is private HQ. Learners receive
+> packaged archives generated strictly from each course's `course.toml`
+> allowlist (`courses/<course>/student/` + declared shared files).
 
-[Run your first C program](courses/c/01-first-programs/README.md#club-title).
-Start with Club Title in Module 1. You'll need a text editor, a Linux
-terminal, and a C17 compiler available as `cc`. Debian on WSL or in a
-virtual machine works. You'll use GNU Make when you're ready to check
-your first edit.
+## Layout
 
-If you received the student archive, run `tar -xzf rtg-foundational-c-student.tar.gz`
-from the directory containing it, then open a terminal in the extracted
-`rtg-foundational-c` folder.
+| Path | Purpose |
+| --- | --- |
+| [`courses/`](courses/) | Self-contained courses (`course.toml`, `student/`, `instructor/`) |
+| [`harness/`](harness/) | Shared build rules and test runners vendored into student exports |
+| [`docs/`](docs/) | Canonical references: [Glossary](docs/GLOSSARY.md), [C Standard](docs/standards/c-standard.md), [Export Rules](docs/export-rules.md) |
+| [`tools/`](tools/) | HQ automation: [`export-course.py`](tools/export-course.py), [`verify-course.py`](tools/verify-course.py) |
+| [`business/`](business/) | Pilot plans, operations, and strategy (never commit raw learner PII or credentials) |
+| [`ideas/`](ideas/) | Drafts, early subjects, and future track roadmaps |
+| [`AGENTS.md`](AGENTS.md) | Always-on rules and layout guide for AI agents |
 
-## Course references
+## Common commands
 
-- [Foundational C roadmap and course instructions](courses/c/SUBJECT.md)
-- [Foundational C Course Project](courses/c/PROJECT.md)
-- [Glossary](GLOSSARY.md)
-- [C standard](courses/c/STANDARD.md)
+```bash
+make verify                                          # Verify all courses (export, links, starters, solutions)
+make export COURSE=c-foundations                     # Export clean release tarball (requires clean Git tree)
+python3 tools/export-course.py c-foundations --allow-dirty
+make -C courses/c-foundations/student                # Run learner checks directly in HQ
+make clean                                           # Clean build artifacts in the active course
+```
 
-## Repository layout
+## Active courses
 
-[`courses/c/`](courses/c/) contains the subject, five workbooks, and the
-Course Project. Each module has a `README.md` workbook, numbered C files under
-`src/`, headers under `include/`, and C checks under `tests/`. First Programs
-uses one `main()` per exercise. In the later modules, the Milestone and bonus
-programs have their own `main()`. The first three exercises are functions
-that the Milestone and tests call directly.
-
-Use `make clean` to clear build files and `make fclean` to remove the
-binaries too. Use `NO_COLOR=1 make` for plain output or
-`CLICOLOR_FORCE=1 make` to keep color in a pipe.
+- **Foundational C** — [`courses/c-foundations/`](courses/c-foundations/)
+  - Learner entrypoint: [`student/README.md`](courses/c-foundations/student/README.md)
+  - Roadmap: [`student/SUBJECT.md`](courses/c-foundations/student/SUBJECT.md)
+  - Course Project: [`student/PROJECT.md`](courses/c-foundations/student/PROJECT.md)
+  - Pilot plan: [`business/pilots/foundational-c-learner-pilot.md`](business/pilots/foundational-c-learner-pilot.md)

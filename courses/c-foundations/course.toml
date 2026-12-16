@@ -1,0 +1,40 @@
+id = "c-foundations"
+title = "Road to Glory · Foundational C"
+version = "0.1.0"
+archive_prefix = "rtg-foundational-c"
+default_output = "dist/rtg-foundational-c-student.tar.gz"
+
+modules = [
+    "01-first-programs",
+    "02-numbers-and-input",
+    "03-decisions",
+    "04-loops",
+    "05-functions",
+]
+
+student_files = [
+    ".gitignore",
+    "README.md",
+    "Makefile",
+    "SUBJECT.md",
+    "PROJECT.md",
+]
+
+module_files = [
+    ".gitignore",
+    "README.md",
+    "Makefile",
+]
+
+module_globs = [
+    "src/[0-9][0-9]-*.c",
+    "include/*.h",
+    "tests/tests-*.c",
+]
+
+[vendor_files]
+"docs/GLOSSARY.md" = "GLOSSARY.md"
+"docs/standards/c-standard.md" = "STANDARD.md"
+"harness/c/module.mk" = "support/module.mk"
+"harness/c/test-runner.c" = "support/test-runner.c"
+"harness/c/test-runner.h" = "support/test-runner.h"

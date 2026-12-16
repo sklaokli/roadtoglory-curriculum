@@ -1,27 +1,38 @@
-# Foundational C student export
+# Student course export
 
-Run `bash scripts/export-student.sh` with Python 3 installed. The archive is
-`dist/rtg-foundational-c-student.tar.gz`. Pass a different output path for another
-release. The script refuses to overwrite an existing file. It reads the
-current working tree, including uncommitted curriculum edits.
+Student handouts are built strictly from each course's allowlist manifest
+(`courses/<course>/course.toml`). Run `make export` (or
+`python3 tools/export-course.py c-foundations`) with Python 3.11+ installed.
+The default archive for Foundational C is
+`dist/rtg-foundational-c-student.tar.gz`. Pass `--output <path>` for another
+release name. The exporter refuses to overwrite an existing file.
 
-The export includes the learner README and glossary, the five modules,
-the build and check files, and the Course Project. The source uses trailing
-`Instructor solution` block comments for private answer code. The script strips
-those blocks and stops if it finds a solution label in an unexpected format.
-Keep private notes, strategy, and drafts outside the exported paths.
+By default, the exporter refuses to package a dirty Git working tree so every
+release maps cleanly to a committed revision. Pass `--allow-dirty` during
+local iteration. Each exported archive includes a `VERSION` file recording the
+course id, version, and source Git revision.
+
+## Public vs. private boundary
+
+- `courses/<course>/student/` contains only learner-facing files (workbooks,
+  starters, headers, public checks, and course Makefile).
+- `courses/<course>/instructor/` holds private reference solutions, grading
+  suites, and rubrics. It is never exported.
+- Shared files declared in `course.toml` (such as `docs/GLOSSARY.md`,
+  `docs/standards/c-standard.md`, and `harness/c/`) are vendored into the
+  student archive at export time.
+- Everything else at the HQ root (`ideas/`, `business/`, `agents/`, `tools/`,
+  `docs/`) stays private and outside the export surface.
+
+Run `make verify` (`python3 tools/verify-course.py c-foundations`) before
+cutting a release. Verification builds a fresh export in a temporary folder,
+checks for forbidden paths or solution markers, compiles every starter cleanly,
+overlays `instructor/solutions/`, and confirms all required and bonus checks
+pass.
+
+## Distributing a handout
 
 Give learners the `.tar.gz` archive. Running
 `tar -xzf rtg-foundational-c-student.tar.gz` extracts it into a clean
-`rtg-foundational-c/` folder.
-For a Git-based handout, initialize a fresh repository in that extracted
-folder and commit the student files there.
-
-## Pilot walkthrough
-
-Start with a small cohort of aspiring CS or engineering students who
-are new to C. The goal is for each learner to build, test, and explain a
-complete terminal program. Watch how learners compile their first file,
-read their first input, and diagnose their first failed check. Use those
-observations to revise the workbooks before offering a self-paced version
-with optional review or mentoring.
+`rtg-foundational-c/` folder. For a Git-based handout, initialize a fresh
+repository in that extracted folder and commit the student files there.
