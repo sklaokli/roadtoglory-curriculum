@@ -1,8 +1,12 @@
 # Foundational C learner pilot plan
 
-Start with one observed walkthrough of First Programs, then run a guided
-pilot with 3–5 aspiring CS or engineering students who are new to C. The
-course outcome is for each learner to build, test, and explain the
+Start with one observed walkthrough of First Programs, then run a paid
+Hybrid 1-on-1 pilot with 3–5 M.3–M.5 learners preparing for TCAS CS/CE
+portfolios or Pre-POSN Camp 1. See
+[Pilot Offer v1](../strategy/pilot-offer-v1.md) for pricing, messaging, and
+outreach scripts, and [Product Ladder](../strategy/product-ladder.md) for
+how Pilot 1 feeds later tiers. The course outcome is for each learner to
+build, test, publish on GitHub, and defend the
 [Score Summary CLI](../../courses/c-foundations/student/PROJECT.md).
 
 The [course roadmap](../../courses/c-foundations/student/SUBJECT.md) has five modules. Each module
@@ -57,34 +61,43 @@ archive the pilot will receive.
   Use that evidence to improve the first-run instructions and decide
   whether setup needs a hosted fallback.
 
-## 4. Define and deliver the paid pilot
+## 4. Deliver the paid Hybrid 1-on-1 pilot
 
-- [ ] Choose the dates, expected weekly time, price, and feedback
-  learners will receive. Invite 3–5 learners directly.
-- [ ] Give accepted learners a restricted download link using their
-  accounts and a private place to submit work. Record which version
-  each person received. Explain what learners can share in a
-  portfolio, including which supplied files they may publish.
-- [ ] Let learners work asynchronously through the required Exercises,
-  Milestones, and Self-checks. Use a short setup session and a final
-  capstone walkthrough. At the finish, ask learners to explain a
-  design decision or edge case in their own code.
-- [ ] Keep instructor feedback and assessment notes private. If you
-  run a submission yourself, use a disposable environment with only
-  that submission and the check files.
+- [ ] Run the 3-week Hybrid 1-on-1 offer defined in
+  [Pilot Offer v1](../strategy/pilot-offer-v1.md): 3–5 founding seats at
+  1,990 THB (regular 2,990 THB), PromptPay payment, 30-day completion cap,
+  and a 100% refund guarantee after Session 1 / Module 1. Keep the 390 THB
+  Self-Study Workspace Kit as a quiet downsell only if 1,990 THB is over
+  budget.
+- [ ] Give accepted learners a restricted download link for the versioned
+  export (`make export`), record which `VERSION` each person received, and
+  give them a private submission channel (private GitHub repo or private
+  thread). Explain what learners can publish in their portfolio (their own
+  `score-summary.c` and README, not the redistributed course pack).
+- [ ] Deliver the 4 live 1-on-1 sessions (45–60 min each) plus async chat
+  Q&A: **S1** Setup + Module 1 → **S2** Modules 2–3 check-in →
+  **S3** Modules 4–5 + Capstone kickoff → **S4** Live Code Defense (mock
+  portfolio interview) + GitHub portfolio publish + 1-page written summary.
+- [ ] Keep instructor feedback and assessment notes private. If you run a
+  submission yourself, use a disposable environment with only that
+  submission and the check files.
 
-## 5. Draft the public website
+## 5. Run pilot communication and outreach (defer static website)
 
-- [ ] Draft one static HTML and CSS page. Describe who the pilot is for,
-  show a sample of the capstone output, and explain the format, dates,
-  time commitment, and price once decided. Give applicants one action
-  through a hosted form that asks for email, coding experience, and
-  availability.
-- [ ] Offer Club Title as a public sample. Distribute the full archive
-  through the restricted cohort link.
-- [ ] Preview the page locally. Publish when you need to recruit beyond
-  direct invitations and are ready to respond to applications. Use
-  questions from the first walkthrough to improve the page.
+- [ ] Skip building a static website for Pilot 1. Use direct network
+  outreach and Thai TCAS/POSN communities (Facebook groups, Dek-D) using
+  the copy in [Pilot Offer v1](../strategy/pilot-offer-v1.md), paired with
+  one clean terminal screenshot or 15-second clip of `make` passing checks.
+- [ ] Offer Club Title + a free 15-minute trial call as a low-friction
+  preview for hesitant leads. Distribute the full archive only to paid
+  learners.
+- [ ] Use a minimal classroom channel for delivery—either a tiny 5-channel
+  Discord (`#start-here`, `#announcements`, `#setup-help`, `#c-questions`,
+  and one voice channel for screen-share) or whatever chat + video tool
+  your first 3–5 learners already use (LINE + Google Meet).
+- [ ] Build a 1-page static storefront *after* Pilot 1 finishes, once you
+  have real completion times, blocker fixes, and student capstone examples
+  to recruit strangers beyond your direct network.
 
 ## 6. Gather evidence during the pilot
 
